@@ -1,6 +1,6 @@
 {
   "name": "com.grovegames.securestorage",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "displayName": "GroveGames.SecureStorage",
   "description": "Key-value storage in the iOS Keychain and Android Keystore for Unity",
   "unity": "6000.7",
