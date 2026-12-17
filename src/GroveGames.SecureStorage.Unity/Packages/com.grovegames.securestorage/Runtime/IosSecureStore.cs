@@ -9,24 +9,31 @@ namespace GroveGames.SecureStorage.Unity
     {
         private const int MissingStatus = 1;
 
+        private readonly bool _isShared;
+
         [DllImport("__Internal")]
-        private static extern IntPtr GroveGamesSecureStorage_Read(byte[] key, int keyLength, out int valueLength, out int status);
+        private static extern IntPtr GroveGamesSecureStorage_Read(byte[] key, int keyLength, [MarshalAs(UnmanagedType.I1)] bool shared, out int valueLength, out int status);
 
         [DllImport("__Internal")]
         [return: MarshalAs(UnmanagedType.I1)]
-        private static extern bool GroveGamesSecureStorage_Write(byte[] key, int keyLength, byte[] value, int valueLength);
+        private static extern bool GroveGamesSecureStorage_Write(byte[] key, int keyLength, [MarshalAs(UnmanagedType.I1)] bool shared, byte[] value, int valueLength);
 
         [DllImport("__Internal")]
         [return: MarshalAs(UnmanagedType.I1)]
-        private static extern bool GroveGamesSecureStorage_Delete(byte[] key, int keyLength);
+        private static extern bool GroveGamesSecureStorage_Delete(byte[] key, int keyLength, [MarshalAs(UnmanagedType.I1)] bool shared);
 
         [DllImport("__Internal")]
         private static extern void GroveGamesSecureStorage_Free(IntPtr buffer);
 
+        public IosSecureStore(bool isShared)
+        {
+            _isShared = isShared;
+        }
+
         public SecureStorageReadResult Read(string key, out string value)
         {
             var keyBytes = Encoding.UTF8.GetBytes(key);
-            var buffer = GroveGamesSecureStorage_Read(keyBytes, keyBytes.Length, out var valueLength, out var status);
+            var buffer = GroveGamesSecureStorage_Read(keyBytes, keyBytes.Length, _isShared, out var valueLength, out var status);
 
             if (buffer == IntPtr.Zero)
             {
@@ -51,13 +58,13 @@ namespace GroveGames.SecureStorage.Unity
         {
             var keyBytes = Encoding.UTF8.GetBytes(key);
             var valueBytes = Encoding.UTF8.GetBytes(value);
-            return GroveGamesSecureStorage_Write(keyBytes, keyBytes.Length, valueBytes, valueBytes.Length);
+            return GroveGamesSecureStorage_Write(keyBytes, keyBytes.Length, _isShared, valueBytes, valueBytes.Length);
         }
 
         public bool Delete(string key)
         {
             var keyBytes = Encoding.UTF8.GetBytes(key);
-            return GroveGamesSecureStorage_Delete(keyBytes, keyBytes.Length);
+            return GroveGamesSecureStorage_Delete(keyBytes, keyBytes.Length, _isShared);
         }
     }
 }

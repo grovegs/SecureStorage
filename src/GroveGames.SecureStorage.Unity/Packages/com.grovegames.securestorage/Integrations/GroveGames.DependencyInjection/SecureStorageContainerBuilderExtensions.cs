@@ -8,5 +8,10 @@ namespace GroveGames.SecureStorage.Unity
         {
             return builder.AddSingleton<ISecureStorage, UnitySecureStorage>();
         }
+
+        public static IContainerBuilder AddSharedSecureStorage(this IContainerBuilder builder)
+        {
+            return builder.AddSingleton<ISharedSecureStorage, UnitySharedSecureStorage>();
+        }
     }
 }

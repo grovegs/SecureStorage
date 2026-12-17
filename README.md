@@ -14,7 +14,8 @@ Key-value storage for .NET and Unity, backed by the iOS Keychain and the Android
 - **iOS**: Values are stored as Keychain items, accessible after the first unlock and never synced or restored to another device.
 - **Android**: Values are encrypted with AES-GCM using a key held in the Android Keystore, and stored in private shared preferences.
 - **Editor and other platforms**: Values are stored in `PlayerPrefs`, so the same code runs everywhere. On desktop and WebGL builds they are plain text in the registry, a preferences file or browser storage, so a player can read and edit them; only iOS and Android keep them secret.
-- **Dependency injection**: `AddSecureStorage()` registers `ISecureStorage` with [GroveGames.DependencyInjection](https://github.com/grovegs/DependencyInjection).
+- **Shared between apps**: `ISharedSecureStorage` holds values that every app of the same Apple team reads on iOS, through a Keychain access group.
+- **Dependency injection**: `AddSecureStorage()` registers `ISecureStorage` and `AddSharedSecureStorage()` registers `ISharedSecureStorage` with [GroveGames.DependencyInjection](https://github.com/grovegs/DependencyInjection).
 
 ## Installation
 
@@ -66,10 +67,24 @@ With GroveGames.DependencyInjection installed, register it in an installer and i
 builder.AddSecureStorage();
 ```
 
+### Sharing values between apps
+
+`UnitySharedSecureStorage` (`ISharedSecureStorage`) is a second storage whose values other apps can read. Set **Keychain Sharing Group** in `Project Settings > GroveGames > SecureStorage` (for example `com.example.shared`) to the same value in every app that shares them:
+
+```csharp
+builder.AddSharedSecureStorage();
+```
+
+- **iOS**: the values are Keychain items in the access group `<Team ID>.<group>`, so every app signed by the same Apple team with the same group reads and writes the same values. The iOS build adds the group to the app's `keychain-access-groups` entitlement after the app's own group, so values written through `UnitySecureStorage` stay the app's own, and writes the group's full name to `Info.plist` for the runtime. Keychain items stay when the app is deleted, so a reinstalled app reads them again.
+- **iOS without a group, Android, the Editor and other platforms**: there is no store shared between apps, so `UnitySharedSecureStorage` keeps its values in the app's own store, like `UnitySecureStorage`.
+
+Keep in the shared storage only what every app may read. A value that belongs to one app stays in `ISecureStorage`.
+
 In .NET, pass a store to the core `SecureStorage`:
 
 ```csharp
 var storage = new SecureStorage(new InMemorySecureStore());
+var sharedStorage = new SharedSecureStorage(new InMemorySecureStore());
 ```
 
 Values stay on the device. Restoring a backup to a new device restores the app's files but not these values, so data that depends on them must be recreatable. On Android a backup can bring back the encrypted values without the Keystore key that reads them; the package tells this apart from a Keystore that is only unavailable for now, clears those values and reads them as `Missing`.

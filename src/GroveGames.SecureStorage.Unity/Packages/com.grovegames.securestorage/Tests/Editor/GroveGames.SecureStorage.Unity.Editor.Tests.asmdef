@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "GroveGames.SecureStorage.Unity"
+        "GroveGames.SecureStorage.Unity",
+        "GroveGames.SecureStorage.Unity.Editor"
     ],
     "includePlatforms": [
         "Editor"
