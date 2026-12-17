@@ -27,7 +27,7 @@ namespace GroveGames.SecureStorage.Unity.Editor
                 return;
             }
 
-            var settings = SecureStorageSettings.Load();
+            var settings = SecureStorageSettings.GetActive();
 
             if (settings == null || string.IsNullOrEmpty(settings.KeychainSharingGroup))
             {
