@@ -69,7 +69,7 @@ builder.AddSecureStorage();
 
 ### Sharing values between apps
 
-`UnitySharedSecureStorage` (`ISharedSecureStorage`) is a second storage whose values other apps can read. Set **Keychain Sharing Group** in `Project Settings > GroveGames > SecureStorage` (for example `com.example.shared`) to the same value in every app that shares them:
+`UnitySharedSecureStorage` (`ISharedSecureStorage`) is a second storage whose values other apps can read. Set **Keychain Sharing Group** in `Project Settings > GroveGames > SecureStorage` (for example `com.example.shared`) to the same value in every app that shares them. Its **Build Profile Overrides** give a profile its own group, so development builds (for example `com.example.shared.dev`) share values only with each other:
 
 ```csharp
 builder.AddSharedSecureStorage();
