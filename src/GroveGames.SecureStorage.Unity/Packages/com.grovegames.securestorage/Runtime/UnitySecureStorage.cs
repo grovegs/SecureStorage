@@ -27,7 +27,7 @@ namespace GroveGames.SecureStorage.Unity
         private static ISecureStore CreateStore()
         {
 #if UNITY_IOS && !UNITY_EDITOR
-            return new IosSecureStore();
+            return new IosSecureStore(false);
 #elif UNITY_ANDROID && !UNITY_EDITOR
             return new AndroidSecureStore();
 #else

@@ -1,7 +1,21 @@
 #import <Foundation/Foundation.h>
 #import <Security/Security.h>
 
-static NSMutableDictionary *GroveGamesSecureStorageQuery(const void *key, int keyLength)
+static NSString *const GroveGamesSecureStorageSharedService = @"com.grovegames.securestorage.shared";
+static NSString *const GroveGamesSecureStorageAccessGroupKey = @"com.grovegames.securestorage.access-group";
+
+static NSString *GroveGamesSecureStorageAccessGroup(bool shared)
+{
+    if (!shared)
+    {
+        return nil;
+    }
+
+    id accessGroup = [[NSBundle mainBundle] objectForInfoDictionaryKey:GroveGamesSecureStorageAccessGroupKey];
+    return [accessGroup isKindOfClass:[NSString class]] && [accessGroup length] > 0 ? accessGroup : nil;
+}
+
+static NSMutableDictionary *GroveGamesSecureStorageQuery(const void *key, int keyLength, bool shared)
 {
     NSString *account = [[NSString alloc] initWithBytes:key length:(NSUInteger)keyLength encoding:NSUTF8StringEncoding];
 
@@ -10,21 +24,29 @@ static NSMutableDictionary *GroveGamesSecureStorageQuery(const void *key, int ke
         return nil;
     }
 
-    NSString *service = [[NSBundle mainBundle] bundleIdentifier] ?: @"";
+    NSString *accessGroup = GroveGamesSecureStorageAccessGroup(shared);
+    NSString *service = accessGroup != nil ? GroveGamesSecureStorageSharedService : ([[NSBundle mainBundle] bundleIdentifier] ?: @"");
 
-    return [@{
+    NSMutableDictionary *query = [@{
         (__bridge id)kSecClass: (__bridge id)kSecClassGenericPassword,
         (__bridge id)kSecAttrService: service,
         (__bridge id)kSecAttrAccount: account,
         (__bridge id)kSecAttrAccessible: (__bridge id)kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
     } mutableCopy];
+
+    if (accessGroup != nil)
+    {
+        query[(__bridge id)kSecAttrAccessGroup] = accessGroup;
+    }
+
+    return query;
 }
 
-extern "C" void *GroveGamesSecureStorage_Read(const void *key, int keyLength, int *valueLength, int *status)
+extern "C" void *GroveGamesSecureStorage_Read(const void *key, int keyLength, bool shared, int *valueLength, int *status)
 {
     *valueLength = 0;
     *status = 2;
-    NSMutableDictionary *query = GroveGamesSecureStorageQuery(key, keyLength);
+    NSMutableDictionary *query = GroveGamesSecureStorageQuery(key, keyLength, shared);
 
     if (query == nil)
     {
@@ -62,9 +84,9 @@ extern "C" void *GroveGamesSecureStorage_Read(const void *key, int keyLength, in
     return buffer;
 }
 
-extern "C" bool GroveGamesSecureStorage_Write(const void *key, int keyLength, const void *value, int valueLength)
+extern "C" bool GroveGamesSecureStorage_Write(const void *key, int keyLength, bool shared, const void *value, int valueLength)
 {
-    NSMutableDictionary *query = GroveGamesSecureStorageQuery(key, keyLength);
+    NSMutableDictionary *query = GroveGamesSecureStorageQuery(key, keyLength, shared);
 
     if (query == nil)
     {
@@ -83,9 +105,9 @@ extern "C" bool GroveGamesSecureStorage_Write(const void *key, int keyLength, co
     return status == errSecSuccess;
 }
 
-extern "C" bool GroveGamesSecureStorage_Delete(const void *key, int keyLength)
+extern "C" bool GroveGamesSecureStorage_Delete(const void *key, int keyLength, bool shared)
 {
-    NSMutableDictionary *query = GroveGamesSecureStorageQuery(key, keyLength);
+    NSMutableDictionary *query = GroveGamesSecureStorageQuery(key, keyLength, shared);
 
     if (query == nil)
     {

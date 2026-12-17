@@ -12,4 +12,5 @@ Rules for game code that uses this package. They hold in every game. The API is 
 - Check the result of `Write` and `Delete`; `false` means the platform store rejected the change.
 - Read with `Read` and handle all three results. Treat `Failed` as "there is a value, but not now": never overwrite or regenerate it as if it were `Missing` without deciding that on purpose. Values do not survive a restore to a new device, so anything that depends on one must be recreatable.
 - Keys are constants in the class that owns the value. Never log a value.
-- In tests, use the core `SecureStorage` with `InMemorySecureStore`.
+- A value that other apps of the same publisher must read, such as a device key shared by its games, goes in `ISharedSecureStorage`. Everything else stays in `ISecureStorage`; never put a value that belongs to one app in the shared storage.
+- In tests, use the core `SecureStorage` or `SharedSecureStorage` with `InMemorySecureStore`.
