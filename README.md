@@ -1,12 +1,11 @@
 # GroveGames.SecureStorage
 
-Key-value storage for .NET and Unity, backed by the iOS Keychain and the Android Keystore.
+Key-value storage in C# for Unity and .NET, kept in the iOS Keychain and encrypted with the Android Keystore.
 
-[![NuGet](https://img.shields.io/nuget/v/GroveGames.SecureStorage)](https://www.nuget.org/packages/GroveGames.SecureStorage)
 [![Build Status](https://github.com/grovegs/SecureStorage/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/SecureStorage/actions/workflows/release.yml)
+[![Checks](https://github.com/grovegs/SecureStorage/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/SecureStorage/actions/workflows/checks.yml)
+[![NuGet](https://img.shields.io/nuget/v/GroveGames.SecureStorage)](https://www.nuget.org/packages/GroveGames.SecureStorage)
 [![Latest Release](https://img.shields.io/github/v/release/grovegs/SecureStorage)](https://github.com/grovegs/SecureStorage/releases/latest)
-
----
 
 ## Features
 
@@ -16,26 +15,6 @@ Key-value storage for .NET and Unity, backed by the iOS Keychain and the Android
 - **Editor and other platforms**: Values are stored in `PlayerPrefs`, so the same code runs everywhere. On desktop and WebGL builds they are plain text in the registry, a preferences file or browser storage, so a player can read and edit them; only iOS and Android keep them secret.
 - **Shared between apps**: `ISharedSecureStorage` holds values that every app of the same Apple team reads on iOS, through a Keychain access group.
 - **Dependency injection**: `AddSecureStorage()` registers `ISecureStorage` and `AddSharedSecureStorage()` registers `ISharedSecureStorage` with [GroveGames.DependencyInjection](https://github.com/grovegs/DependencyInjection).
-
-## Installation
-
-### .NET
-
-```bash
-dotnet add package GroveGames.SecureStorage
-```
-
-### Unity
-
-Install the core through [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity) (`GroveGames.SecureStorage`), then add the package to `Packages/manifest.json`:
-
-```json
-{
-  "dependencies": {
-    "com.grovegames.securestorage": "https://github.com/grovegs/SecureStorage.git?path=src/GroveGames.SecureStorage.Unity/Packages/com.grovegames.securestorage"
-  }
-}
-```
 
 ## Usage
 
@@ -89,6 +68,28 @@ var sharedStorage = new SharedSecureStorage(new InMemorySecureStore());
 
 Values stay on the device. Restoring a backup to a new device restores the app's files but not these values, so data that depends on them must be recreatable. On Android a backup can bring back the encrypted values without the Keystore key that reads them; the package tells this apart from a Keystore that is only unavailable for now, clears those values and reads them as `Missing`.
 
+## .NET
+
+### Installation
+
+```bash
+dotnet add package GroveGames.SecureStorage
+```
+
+## Unity
+
+### Installation
+
+Install the core through [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity) (`GroveGames.SecureStorage`), then add the package to `Packages/manifest.json`:
+
+```json
+{
+    "dependencies": {
+        "com.grovegames.securestorage": "https://github.com/grovegs/SecureStorage.git?path=src/GroveGames.SecureStorage.Unity/Packages/com.grovegames.securestorage"
+    }
+}
+```
+
 ## Development
 
 ```bash
@@ -97,13 +98,9 @@ dotnet test
 
 The Unity EditMode tests run from `sandbox/UnityApplication` with the Unity Test Runner.
 
----
-
 ## Contributing
 
 Contributions are welcome. Please read the [contribution guide](https://github.com/grovegs/.github/blob/main/CONTRIBUTING.md) first.
-
----
 
 ## License
 
