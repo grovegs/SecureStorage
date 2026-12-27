@@ -89,7 +89,7 @@ var sharedStorage = new SharedSecureStorage(new InMemorySecureStore());
 
 Values stay on the device. Restoring a backup to a new device restores the app's files but not these values, so data that depends on them must be recreatable. On Android a backup can bring back the encrypted values without the Keystore key that reads them; the package tells this apart from a Keystore that is only unavailable for now, clears those values and reads them as `Missing`.
 
-## Testing
+## Development
 
 ```bash
 dotnet test
@@ -99,6 +99,14 @@ The Unity EditMode tests run from `sandbox/UnityApplication` with the Unity Test
 
 ---
 
+## Contributing
+
+Contributions are welcome. Please read the [contribution guide](https://github.com/grovegs/.github/blob/main/CONTRIBUTING.md) first.
+
+---
+
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright © Grove Games. GroveGames.SecureStorage is open source under the [MIT license](LICENSE).
+
+[![Grove Games](https://raw.githubusercontent.com/grovegs/.github/main/images/grove-games.svg)](https://grove.gs)
