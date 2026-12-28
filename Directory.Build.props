@@ -26,8 +26,8 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Secure key-value storage for games on .NET and Unity, backed by the iOS Keychain and Android Keystore</Description>
-    <PackageTags>secure;storage;keychain;keystore;unity</PackageTags>
+    <Description>Key-value storage in C# for Unity and .NET, kept in the iOS Keychain and encrypted with the Android Keystore.</Description>
+    <PackageTags>secure-storage;keychain;android-keystore;unity;gamedev</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
