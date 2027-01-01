@@ -1,4 +1,4 @@
-﻿namespace GroveGames.SecureStorage;
+namespace GroveGames.SecureStorage;
 
 public sealed class SecureStorage : ISecureStorage
 {
