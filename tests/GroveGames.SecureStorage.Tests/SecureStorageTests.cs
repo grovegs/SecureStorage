@@ -1,4 +1,4 @@
-﻿namespace GroveGames.SecureStorage.Tests;
+namespace GroveGames.SecureStorage.Tests;
 
 public sealed class SecureStorageTests
 {
