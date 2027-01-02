@@ -1,6 +1,6 @@
 # GroveGames.SecureStorage
 
-Keep secrets on the player's phone, protected by the iOS Keychain and the Android Keystore. C# for Unity and .NET.
+Keep secrets on the player's phone, protected by the iOS Keychain and the Android Keystore. C# for Unity, with an engine-free .NET core.
 
 [![Build Status](https://github.com/grovegs/SecureStorage/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/SecureStorage/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/SecureStorage/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/SecureStorage/actions/workflows/checks.yml)

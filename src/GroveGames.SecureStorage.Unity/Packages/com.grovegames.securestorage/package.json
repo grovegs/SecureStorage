@@ -2,7 +2,7 @@
   "name": "com.grovegames.securestorage",
   "version": "0.7.0",
   "displayName": "GroveGames.SecureStorage",
-  "description": "Keep secrets on the player's phone, protected by the iOS Keychain and the Android Keystore. C# for Unity and .NET.",
+  "description": "Keep secrets on the player's phone, protected by the iOS Keychain and the Android Keystore. C# for Unity, with an engine-free .NET core.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/SecureStorage",
   "changelogUrl": "https://github.com/grovegs/SecureStorage/releases",

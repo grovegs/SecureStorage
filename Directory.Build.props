@@ -26,7 +26,7 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Keep secrets on the player's phone, protected by the iOS Keychain and the Android Keystore. C# for Unity and .NET.</Description>
+    <Description>Keep secrets on the player's phone, protected by the iOS Keychain and the Android Keystore. C# for Unity, with an engine-free .NET core.</Description>
     <PackageTags>secure-storage;keychain;android-keystore;unity;gamedev</PackageTags>
   </PropertyGroup>
 
