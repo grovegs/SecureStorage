@@ -2,7 +2,7 @@
   "name": "com.grovegames.securestorage",
   "version": "0.7.0",
   "displayName": "GroveGames.SecureStorage",
-  "description": "Key-value storage in the iOS Keychain and Android Keystore for Unity",
+  "description": "Keep secrets on the player's phone, protected by the iOS Keychain and the Android Keystore. C# for Unity.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/SecureStorage",
   "changelogUrl": "https://github.com/grovegs/SecureStorage/releases",
